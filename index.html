@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo de Estudos — UTI · Enfermagem Técnica</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a73e8;
+    --blue-light: #e8f0fe;
+    --blue-dark: #1557b0;
+    --green: #0f9d58;
+    --green-light: #e6f4ea;
+    --red: #d93025;
+    --red-light: #fce8e6;
+    --yellow: #f9ab00;
+    --yellow-light: #fef9e0;
+    --purple: #9334e6;
+    --purple-light: #f3e8fd;
+    --teal: #00897b;
+    --teal-light: #e0f2f1;
+    --surface: #fff;
+    --bg: #f8f9fa;
+    --border: #dadce0;
+    --text: #202124;
+    --text2: #5f6368;
+    --text3: #80868b;
+    --shadow: 0 1px 3px rgba(60,64,67,.15), 0 1px 2px rgba(60,64,67,.3);
+    --shadow-hover: 0 4px 8px rgba(60,64,67,.2), 0 2px 4px rgba(60,64,67,.25);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 12px;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 20px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .logo-dots { display: flex; gap: 3px; }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .header-badge {
+    margin-left: auto;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: 'Google Sans', sans-serif;
+  }
+
+  /* ── NAV TABS ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+    overflow-x: auto;
+  }
+
+  nav button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    padding: 14px 20px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+    letter-spacing: .01em;
+  }
+
+  nav button:hover { color: var(--blue); }
+  nav button.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* ── LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn .2s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── HERO CARD ── */
+  .hero {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    color: #fff;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.07);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px;
+    bottom: -60px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.05);
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: 8px;
+    font-family: 'Google Sans', sans-serif;
+  }
+
+  .hero h1 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .hero p { opacity: .85; font-size: 14px; line-height: 1.6; max-width: 520px; }
+
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    background: rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: 10px 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero-stat-num {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .hero-stat-label { font-size: 11px; opacity: .75; margin-top: 2px; }
+
+  /* ── GRID ── */
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow .2s, transform .15s;
+  }
+
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .card-body { padding: 16px 20px; }
+
+  /* ── CHIPS ── */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+  }
+
+  .chip-blue { background: var(--blue-light); color: var(--blue); }
+  .chip-green { background: var(--green-light); color: var(--green); }
+  .chip-red { background: var(--red-light); color: var(--red); }
+  .chip-yellow { background: var(--yellow-light); color: #b06000; }
+  .chip-purple { background: var(--purple-light); color: var(--purple); }
+
+  /* ── VALORES TABLE ── */
+  .val-table { width: 100%; border-collapse: collapse; }
+  .val-table th {
+    background: var(--bg);
+    font-family: 'Google Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text2);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .val-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f3f4;
+    font-size: 13.5px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .val-table tr:last-child td { border-bottom: none; }
+  .val-table tr:hover td { background: #f8f9fa; }
+
+  .val-num {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--blue);
+  }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    display: flex;
+    gap: 12px;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-blue { background: var(--blue-light); border-left: 3px solid var(--blue); }
+  .alert-green { background: var(--green-light); border-left: 3px solid var(--green); }
+  .alert-red { background: var(--red-light); border-left: 3px solid var(--red); }
+  .alert-yellow { background: var(--yellow-light); border-left: 3px solid var(--yellow); }
+
+  /* ── LIST ── */
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .check-list li::before {
+    content: '✓';
+    width: 20px;
+    height: 20px;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .num-list { list-style: none; display: flex; flex-direction: column; gap: 8px; counter-reset: c; }
+  .num-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    counter-increment: c;
+  }
+
+  .num-list li::before {
+    content: counter(c);
+    min-width: 24px;
+    height: 24px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Google Sans', sans-serif;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin: 28px 0 12px;
+  }
+
+  /* ── ELECTRODE MAP ── */
+  .electrode-grid { display: flex; flex-direction: column; gap: 8px; }
+  .elec-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+  }
+  .elec-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .elec-code { font-family: 'Roboto Mono', monospace; font-weight: 500; font-size: 12px; width: 32px; color: var(--text2); }
+  .elec-pos { color: var(--text); flex: 1; }
+
+  /* ── DRUG GRID ── */
+  .drug-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .drug-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-family: 'Roboto Mono', monospace;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── BOX SPECS ── */
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f3f4;
+    font-size: 13.5px;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-label { color: var(--text2); }
+  .spec-val { font-weight: 500; font-family: 'Roboto Mono', monospace; color: var(--text); }
+
+  /* ── STICKY ASIDE ── */
+  .page-layout { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start; }
+  @media(max-width:800px) { .page-layout { grid-template-columns: 1fr; } .aside { display: none; } }
+
+  .aside {
+    position: sticky;
+    top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { background: #e8eaed; border-radius: 999px; height: 6px; overflow: hidden; }
+  .progress-bar { height: 100%; border-radius: 999px; background: var(--blue); transition: width .4s; }
+
+  /* ── QUIZ ── */
+  #quiz-tab h2 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .quiz-q {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .quiz-q p {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+
+  .quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: background .15s, border-color .15s;
+    user-select: none;
+    background: var(--surface);
+  }
+
+  .quiz-opt:hover { background: var(--blue-light); border-color: var(--blue); }
+  .quiz-opt.correct { background: var(--green-light); border-color: var(--green); color: #1b5e20; }
+  .quiz-opt.wrong { background: var(--red-light); border-color: var(--red); color: #b71c1c; }
+  .quiz-opt.reveal { background: var(--green-light); border-color: var(--green); color: #1b5e20; }
+
+  .quiz-opt input[type=radio] { accent-color: var(--blue); }
+
+  .quiz-feedback {
+    margin-top: 10px;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: none;
+    line-height: 1.5;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: var(--green-light); color: #1b5e20; }
+  .quiz-feedback.nok { background: var(--red-light); color: #b71c1c; }
+
+  .quiz-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+    font-family: 'Google Sans', sans-serif;
+  }
+
+  #quiz-score {
+    background: var(--surface);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    display: none;
+    box-shadow: var(--shadow);
+  }
+
+  #quiz-score h3 { font-family: 'Google Sans', sans-serif; font-size: 22px; margin-bottom: 8px; }
+  #quiz-score p { color: var(--text2); margin-bottom: 16px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s, box-shadow .15s;
+    box-shadow: 0 1px 2px rgba(60,64,67,.3);
+  }
+
+  .btn:hover { background: var(--blue-dark); box-shadow: var(--shadow-hover); }
+  .btn-outline { background: var(--surface); color: var(--blue); border: 1px solid var(--blue); }
+  .btn-outline:hover { background: var(--blue-light); box-shadow: none; }
+
+  .quiz-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+
+  strong { font-weight: 500; }
+  .mt-12 { margin-top: 12px; }
+  .mb-16 { margin-bottom: 16px; }
+  .text-sm { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <div class="logo-dots">
+      <div class="logo-dot" style="background:#1a73e8"></div>
+      <div class="logo-dot" style="background:#ea4335"></div>
+      <div class="logo-dot" style="background:#0f9d58"></div>
+      <div class="logo-dot" style="background:#f9ab00"></div>
+    </div>
+    Resumo UTI
+  </div>
+  <span class="header-badge">Terapia Intensiva · Parcial I</span>
+</header>
+
+<nav id="main-nav">
+  <button class="active" onclick="switchTab('uti')">🏥 Aula Inaugural UTI</button>
+  <button onclick="switchTab('hemo')">📊 Monitorização Hemodinâmica</button>
+  <button onclick="switchTab('quiz')">🧠 Quiz de Revisão</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TAB 1 — UTI INAUGURAL                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="uti-tab" class="tab-content active">
+  <div class="hero">
+    <div class="hero-label">Aula Inaugural</div>
+    <h1>Unidade de Terapia Intensiva</h1>
+    <p>Organização, recursos humanos, processos de trabalho e responsabilidades da equipe de enfermagem na UTI.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">55</div><div class="hero-stat-label">Slides originais</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Tópicos principais</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">RDC 26/12</div><div class="hero-stat-label">Normativa base</div></div>
+    </div>
+  </div>
+
+  <div class="page-layout">
+  <div>
+
+  <!-- DEFINIÇÃO -->
+  <div class="section-label">01 — Definição e Histórico</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f0fe">🏨</div>
+        <span class="card-title">O que é UTI?</span>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-blue">
+          <span class="alert-icon">ℹ️</span>
+          <span><strong>UTI</strong> é área crítica destinada à internação de pacientes graves que requerem atenção especializada contínua, materiais e tecnologias para diagnóstico, monitorização e terapia.</span>
+        </div>
+        <div class="alert alert-blue mt-12">
+          <span class="alert-icon">🏗️</span>
+          <span><strong>CTI (Centro de Terapia Intensiva)</strong>: agrupamento de mais de uma UTI na mesma área física.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e6f4ea">📅</div>
+        <span class="card-title">Tipos de UTI</span>
+      </div>
+      <div class="card-body">
+        <ul class="check-list">
+          <li><strong>UTI Geral adulto</strong> — pacientes clínicos/cirúrgicos</li>
+          <li><strong>UTI Especializada</strong> — cardio, neuro, cirúrgica etc.</li>
+          <li><strong>UTI Neonatal (UTI-N)</strong> — 0 a 28 dias de vida</li>
+          <li><strong>UTI Pediátrica (UTI-P)</strong> — 29 dias a 14–18 anos</li>
+          <li><strong>UTI Pediátrica Mista (UTIPm)</strong> — neonatos + pediátricos juntos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PACIENTES -->
+  <div class="section-label">02 — Pacientes que se Beneficiam</div>
+  <div class="card mb-16">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fce8e6">🚨</div>
+      <span class="card-title">Diagnósticos Mais Comuns em UTI</span>
+    </div>
+    <div class="card-body">
+      <div class="grid grid-3">
+        <div class="alert alert-red"><span class="alert-icon">🫁</span><span>Insuficiência respiratória grave</span></div>
+        <div class="alert alert-red"><span class="alert-icon">🩺</span><span>Insuficiência renal grave</span></div>
+        <div class="alert alert-red"><span class="alert-icon">🦠</span><span>Sepse abdominal</span></div>
+        <div class="alert alert-red"><span class="alert-icon">🧠</span><span>Encefalites</span></div>
+        <div class="alert alert-red"><span class="alert-icon">🚗</span><span>Politraumas</span></div>
+        <div class="alert alert-red"><span class="alert-icon">❤️</span><span>Doenças cardiovasculares descompensadas</span></div>
+        <div class="alert alert-red"><span class="alert-icon">🔥</span><span>Grandes queimados</span></div>
+        <div class="alert alert-red"><span class="alert-icon">⚕️</span><span>Cirurgias extensas (CRVM, neurológicas)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RH -->
+  <div class="section-label">03 — Recursos Humanos (RDC 26/2012 ANVISA)</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#f3e8fd">👨‍⚕️</div>
+        <span class="card-title">Equipe Médica</span>
+      </div>
+      <div class="card-body">
+        <ul class="num-list">
+          <li><strong>1 médico</strong> responsável técnico — mín. 4h/dia, habilitação em TI</li>
+          <li><strong>1 médico</strong> rotineiro — 4h/dia, habilitação em TI</li>
+          <li><strong>1 médico plantonista</strong> para cada 10 leitos por turno</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e0f2f1">👩‍⚕️</div>
+        <span class="card-title">Equipe de Enfermagem</span>
+      </div>
+      <div class="card-body">
+        <ul class="num-list">
+          <li><strong>1 enfermeiro</strong> coordenador — mín. 4h/dia, habilitação em TI</li>
+          <li><strong>1 enfermeiro plantonista</strong> para cada <strong>10 leitos</strong> ou fração por turno</li>
+          <li><strong>1 técnico de enfermagem</strong> para cada <strong>2 leitos</strong></li>
+        </ul>
+        <div class="alert alert-yellow mt-12">
+          <span class="alert-icon">⚡</span>
+          <span>Fisioterapeuta: mín. 1 para cada 10 leitos, 18h/dia de cobertura.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOX -->
+  <div class="section-label">04 — Preparo do BOX (Unidade do Paciente)</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f0fe">📐</div>
+        <span class="card-title">Dimensões do BOX</span>
+      </div>
+      <div class="card-body">
+        <div class="spec-row"><span class="spec-label">Comprimento mínimo</span><span class="spec-val">3 metros</span></div>
+        <div class="spec-row"><span class="spec-label">Largura mínima</span><span class="spec-val">1 metro</span></div>
+        <div class="spec-row"><span class="spec-label">Distância entre leitos</span><span class="spec-val">≥ 2 metros</span></div>
+        <div class="spec-row"><span class="spec-label">Espaço no pé da cama</span><span class="spec-val">1,2 metros</span></div>
+        <div class="spec-row"><span class="spec-label">Lavatórios (não isolamento)</span><span class="spec-val">1 para cada 5 leitos</span></div>
+        <div class="spec-row"><span class="spec-label">Lavatório (leito isolado)</span><span class="spec-val">1 exclusivo</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e6f4ea">🛠️</div>
+        <span class="card-title">Materiais Essenciais do BOX</span>
+      </div>
+      <div class="card-body">
+        <ul class="check-list">
+          <li>Monitor multiparâmetro e cabos</li>
+          <li>Bombas infusoras</li>
+          <li>Fonte de oxigênio + fluxômetro e umidificador</li>
+          <li>Frasco de aspiração + intermediários</li>
+          <li>Fonte de vácuo e ar comprimido</li>
+          <li>Ventilador mecânico e circuitos</li>
+          <li>Eletrodos, gazes estéreis, luvas de aspiração</li>
+          <li>Glicosímetro, enxoval completo, materiais de higiene</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRINHO EMERGÊNCIA -->
+  <div class="section-label">05 — Carrinho de Emergência</div>
+  <div class="card mb-16">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fce8e6">🚑</div>
+      <span class="card-title">Organização do Carro de Emergência</span>
+    </div>
+    <div class="card-body">
+      <div class="grid grid-2">
+        <div>
+          <div class="alert alert-yellow"><span class="alert-icon">⚠️</span><span>Conferência diária de lacres e equipamentos é obrigatória. Responsabilidade do <strong>Enfermeiro</strong>.</span></div>
+          <div class="mt-12">
+            <p style="font-weight:500;margin-bottom:8px;font-size:13px;color:var(--text2)">ORGANIZAÇÃO POR GAVETAS (TARJAS)</p>
+            <div class="spec-row"><span class="spec-label">🔴 Tarja Vermelha</span><span class="spec-val">Medicamentos</span></div>
+            <div class="spec-row"><span class="spec-label">🟡 Tarja Amarela</span><span class="spec-val">Acesso intravascular / Circulação</span></div>
+            <div class="spec-row"><span class="spec-label">🟢 Tarja Verde</span><span class="spec-val">Suporte ventilatório</span></div>
+            <div class="spec-row"><span class="spec-label">🔵 Tarja Azul</span><span class="spec-val">Cateterismo vesical/gástrico + soluções</span></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-weight:500;margin-bottom:8px;font-size:13px;color:var(--text2)">MEDICAMENTOS DE URGÊNCIA (PRINCIPAIS)</p>
+          <div class="drug-grid">
+            <span class="drug-pill">Adrenalina/Epinefrina</span>
+            <span class="drug-pill">Amiodarona</span>
+            <span class="drug-pill">Atropina</span>
+            <span class="drug-pill">Midazolam</span>
+            <span class="drug-pill">Diazepam</span>
+            <span class="drug-pill">Dobutamina</span>
+            <span class="drug-pill">Dopamina</span>
+            <span class="drug-pill">Norepinefrina</span>
+            <span class="drug-pill">Fentanila</span>
+            <span class="drug-pill">Gluconato de Cálcio</span>
+            <span class="drug-pill">Hidrocortisona</span>
+            <span class="drug-pill">Sulfato de Magnésio</span>
+            <span class="drug-pill">Nitroprussiato</span>
+            <span class="drug-pill">Naloxona</span>
+            <span class="drug-pill">Flumazenil</span>
+            <span class="drug-pill">Succinilcolina</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATIVIDADES ENFERMAGEM -->
+  <div class="section-label">06 — Atividades Assistenciais da Enfermagem</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e0f2f1">📋</div>
+        <span class="card-title">Principais Atividades</span>
+      </div>
+      <div class="card-body">
+        <ul class="check-list">
+          <li>Monitorar parâmetros vitais não invasivos e invasivos</li>
+          <li>Permeabilidade de vias aéreas</li>
+          <li>Controle de drogas, infusões e volumes</li>
+          <li>Coleta de materiais para exames</li>
+          <li>Auxiliar em procedimentos emergenciais e eletivos</li>
+          <li>Documentação rigorosa da assistência (cada turno)</li>
+          <li>Higiene oral, banho no leito, cuidados com pele</li>
+          <li>Cuidado com drenos e sondas</li>
+          <li>Controle de validade de materiais</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fef9e0">⚖️</div>
+        <span class="card-title">Segurança do Paciente (RDC 36/2013)</span>
+      </div>
+      <div class="card-body">
+        <ul class="num-list">
+          <li>Identificação <strong>correta</strong> do paciente</li>
+          <li>Comunicação <strong>efetiva</strong> entre profissionais</li>
+          <li>Segurança na prescrição e administração de <strong>medicamentos</strong></li>
+          <li><strong>Cirurgia segura</strong></li>
+          <li><strong>Higienização das mãos</strong> para prevenir infecções</li>
+          <li>Prevenção de <strong>lesão por pressão</strong> e quedas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /main col -->
+
+  <!-- ASIDE -->
+  <div class="aside">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f0fe;font-size:14px">📌</div>
+        <span class="card-title" style="font-size:13px">Pontos Quentes p/ Prova</span>
+      </div>
+      <div class="card-body">
+        <ul class="check-list">
+          <li>1 técnico para <strong>2 leitos</strong></li>
+          <li>1 enfermeiro para <strong>10 leitos</strong></li>
+          <li>BOX mínimo: <strong>3m × 1m</strong></li>
+          <li>Carro de emergência: responsabilidade do <strong>Enfermeiro</strong></li>
+          <li>RDC 26/2012 — dimensionamento Enfermagem</li>
+          <li>RDC 36/2013 — segurança do paciente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fce8e6;font-size:14px">🚨</div>
+        <span class="card-title" style="font-size:13px">Normas ANVISA</span>
+      </div>
+      <div class="card-body">
+        <div class="spec-row"><span class="spec-label" style="font-size:12px">Estrutura</span><span class="spec-val" style="font-size:11px">RDC 50/2002</span></div>
+        <div class="spec-row"><span class="spec-label" style="font-size:12px">Funcionamento</span><span class="spec-val" style="font-size:11px">RDC 26/2012</span></div>
+        <div class="spec-row"><span class="spec-label" style="font-size:12px">Seg. paciente</span><span class="spec-val" style="font-size:11px">RDC 36/2013</span></div>
+        <div class="spec-row"><span class="spec-label" style="font-size:12px">Dimensionamento</span><span class="spec-val" style="font-size:11px">COFEN 543/17</span></div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /page-layout -->
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TAB 2 — MONITORIZAÇÃO HEMODINÂMICA                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="hemo-tab" class="tab-content">
+  <div class="hero" style="background:linear-gradient(135deg,#0f9d58 0%,#00600f 100%)">
+    <div class="hero-label">Monitorização Hemodinâmica Não Invasiva</div>
+    <h1>Parâmetros Vitais em UTI</h1>
+    <p>Temperatura, FC, oximetria, pressão arterial, frequência respiratória e capnografia — conceitos, valores de referência e cuidados de enfermagem.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">Parâmetros monitorados</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">33</div><div class="hero-stat-label">Slides originais</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">Não invasiva</div><div class="hero-stat-label">Abordagem</div></div>
+    </div>
+  </div>
+
+  <!-- VALORES DE REFERÊNCIA -->
+  <div class="section-label">01 — Valores de Referência Essenciais</div>
+  <div class="card mb-16">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e6f4ea">📊</div>
+      <span class="card-title">Tabela de Referência Rápida</span>
+    </div>
+    <div class="card-body" style="padding:0">
+      <table class="val-table">
+        <tr><th>Parâmetro</th><th>Faixa Normal (Adulto)</th><th>Alerta</th></tr>
+        <tr>
+          <td>🌡️ Temperatura</td>
+          <td><span class="val-num">36°C – 37,9°C</span></td>
+          <td><span class="chip chip-red">Febre ≥ 38°C</span></td>
+        </tr>
+        <tr>
+          <td>❤️ Frequência Cardíaca (adulto)</td>
+          <td><span class="val-num">60 – 100 bpm</span></td>
+          <td><span class="chip chip-red">Brady &lt;60 / Taqui >100</span></td>
+        </tr>
+        <tr>
+          <td>👶 FC — Lactentes</td>
+          <td><span class="val-num">120 – 160 bpm</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>🧒 FC — Crianças</td>
+          <td><span class="val-num">90 – 140 bpm</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>💨 Frequência Respiratória</td>
+          <td><span class="val-num">12 – 20/24 irpm</span></td>
+          <td><span class="chip chip-red">Bradip./Taquip.</span></td>
+        </tr>
+        <tr>
+          <td>🩸 Pressão Sistólica</td>
+          <td><span class="val-num">90 – 120 mmHg</span></td>
+          <td><span class="chip chip-red">HAS ≥ 140 mmHg</span></td>
+        </tr>
+        <tr>
+          <td>🩸 Pressão Diastólica</td>
+          <td><span class="val-num">60 – 80 mmHg</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>🫧 SpO₂ (Oximetria)</td>
+          <td><span class="val-num">≥ 95%</span></td>
+          <td><span class="chip chip-red">Dessaturação &lt;95%</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TEMPERATURA -->
+  <div class="section-label">02 — Temperatura Corporal</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fce8e6">🌡️</div>
+        <span class="card-title">Avaliação e Febre</span>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-blue">
+          <span class="alert-icon">📋</span>
+          <span>Febre definida quando temperatura &gt; <strong>38°C</strong> (Diretrizes UTI 2023). É um dos sintomas mais comuns em pacientes graves.</span>
+        </div>
+        <div class="alert alert-green mt-12">
+          <span class="alert-icon">🏆</span>
+          <span><strong>Preferência:</strong> termistores (temperatura central). Na ausência, usar termômetro digital ou infravermelho.</span>
+        </div>
+        <div class="alert alert-yellow mt-12">
+          <span class="alert-icon">⚠️</span>
+          <span>Tratamento excessivo da febre pode causar efeitos colaterais — entender a etiologia é fundamental.</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e6f4ea">🫀</div>
+        <span class="card-title">Pulso × Frequência Cardíaca</span>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-blue">
+          <span class="alert-icon">❗</span>
+          <span><strong>Pulso:</strong> onda de pressão gerada pelo bombeamento cardíaco, propagada pelas artérias.</span>
+        </div>
+        <div class="alert alert-green mt-12">
+          <span class="alert-icon">❗</span>
+          <span><strong>FC:</strong> número de batimentos por minuto — avaliada pelo monitor multiparâmetro, ECG ou ausculta apical.</span>
+        </div>
+        <p class="text-sm mt-12">São conceitos <strong>diferentes</strong> que podem divergir em situações patológicas. Conhecer essa distinção é essencial na avaliação do paciente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONITORIZAÇÃO CARDÍACA -->
+  <div class="section-label">03 — Monitorização Cardíaca e Eletrodos</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#f3e8fd">🔌</div>
+        <span class="card-title">Padrão IEC — Posicionamento dos Eletrodos</span>
+      </div>
+      <div class="card-body">
+        <div class="electrode-grid">
+          <div class="elec-row">
+            <div class="elec-dot" style="background:#e53935"></div>
+            <span class="elec-code">RA</span>
+            <span class="elec-pos">Vermelho — 2º espaço intercostal à <strong>direita</strong></span>
+          </div>
+          <div class="elec-row">
+            <div class="elec-dot" style="background:#212121"></div>
+            <span class="elec-code">RL</span>
+            <span class="elec-pos">Preto — Região torácica à <strong>direita</strong></span>
+          </div>
+          <div class="elec-row">
+            <div class="elec-dot" style="background:#f9a825"></div>
+            <span class="elec-code">LA</span>
+            <span class="elec-pos">Amarelo — 2º espaço intercostal à <strong>esquerda</strong></span>
+          </div>
+          <div class="elec-row">
+            <div class="elec-dot" style="background:#2e7d32"></div>
+            <span class="elec-code">LL</span>
+            <span class="elec-pos">Verde — Região torácica à <strong>esquerda</strong></span>
+          </div>
+          <div class="elec-row">
+            <div class="elec-dot" style="background:#e0e0e0;border:1px solid #bbb"></div>
+            <span class="elec-code">C</span>
+            <span class="elec-pos">Branco — 4º espaço para-esternal à <strong>direita</strong></span>
+          </div>
+        </div>
+        <p class="text-sm mt-12">Padrão AHA usa cores diferentes: branco, preto, marrom, verde, vermelho.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e0f2f1">✅</div>
+        <span class="card-title">Cuidados de Enfermagem — Monitorização Cardíaca</span>
+      </div>
+      <div class="card-body">
+        <ul class="check-list">
+          <li>Manter paciente monitorizado entre <strong>3 a 5 derivações</strong></li>
+          <li>Comunicar <strong>bradicardias e taquicardias imediatamente</strong></li>
+          <li>Atentar para <strong>arritmias</strong> cardíacas</li>
+          <li>Conferir cabos sempre que houver <strong>interferências</strong></li>
+          <li>Trocar eletrodos sempre <strong>após banho</strong></li>
+          <li>Evitar colocar eletrodo em locais com <strong>pelos</strong></li>
+          <li>Seguir ordem correta de posicionamento conforme as <strong>cores</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- OXIMETRIA -->
+  <div class="section-label">04 — Oximetria de Pulso</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f0fe">🫧</div>
+        <span class="card-title">Conceito e Precisão</span>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-blue">
+          <span class="alert-icon">ℹ️</span>
+          <span>O oxímetro de pulso mede SpO₂ com margem de <strong>± 2%</strong> em relação à gasometria arterial. As curvas onduladas identificam problemas de circulação.</span>
+        </div>
+        <div class="alert alert-green mt-12">
+          <span class="alert-icon">📈</span>
+          <span>Cada pico de SpO₂ deve corresponder a um pico no ECG — ondas em intervalos uniformes indicam distribuição eficiente de oxigênio.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e6f4ea">✅</div>
+        <span class="card-title">Cuidados de Enfermagem — Oximetria</span>
+      </div>
+      <div class="card-body">
+        <ul class="check-list">
+          <li>Posicionar o oxímetro <strong>adequadamente no dedo</strong></li>
+          <li>Higienizar com antisséptico a <strong>cada 24h</strong> e após banho</li>
+          <li>Mudar de dedo a <strong>cada 2h</strong> para evitar lesão por pressão</li>
+          <li>Não molhar e evitar quedas do equipamento</li>
+          <li>Relacionar valor de SpO₂ com a <strong>curva de oximetria</strong></li>
+          <li><strong>Comunicar dessaturação imediatamente</strong></li>
+          <li>Ofertar O₂ conforme prescrição médica</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FR e CAPNO -->
+  <div class="section-label">05 — Frequência Respiratória e Capnografia</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fef9e0">💨</div>
+        <span class="card-title">Frequência Respiratória</span>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-blue">
+          <span class="alert-icon">📏</span>
+          <span>Normal: <strong>12 a 20/24 irpm</strong> (incursões por minuto). Valores fora desse intervalo devem ser comunicados ao profissional de referência.</span>
+        </div>
+        <div class="mt-12">
+          <p style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--text2)">CUIDADOS DE ENFERMAGEM</p>
+          <ul class="check-list">
+            <li>Anotar FR no balanço hídrico de <strong>2 em 2 horas</strong></li>
+            <li>Comunicar <strong>bradipneia e taquipneia</strong></li>
+            <li>Conferir FR do monitor com padrão respiratório <strong>do paciente</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e0f2f1">🌬️</div>
+        <span class="card-title">Capnografia</span>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-green">
+          <span class="alert-icon">✅</span>
+          <span>Recurso <strong>não invasivo</strong>, valioso indicador de função respiratória. Registra o <strong>CO₂ expirado final</strong>.</span>
+        </div>
+        <p class="text-sm mt-12 mb-16">Detecta problemas como:</p>
+        <ul class="check-list">
+          <li>Intubação seletiva</li>
+          <li>Desconexão do ventilador</li>
+          <li>Embolia pulmonar</li>
+          <li>Hipertermia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANI -->
+  <div class="section-label">06 — Pressão Arterial Não Invasiva (PANI / PNI)</div>
+  <div class="grid grid-2 mb-16">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fce8e6">🩸</div>
+        <span class="card-title">Valores e Leitura</span>
+      </div>
+      <div class="card-body">
+        <table class="val-table">
+          <tr><th>Tipo</th><th>Normal</th><th>Alterado</th></tr>
+          <tr><td>Sistólica</td><td><span class="val-num">90–120 mmHg</span></td><td><span class="chip chip-red">≥ 140</span></td></tr>
+          <tr><td>Diastólica</td><td><span class="val-num">60–80 mmHg</span></td><td>—</td></tr>
+        </table>
+        <div class="alert alert-blue mt-12">
+          <span class="alert-icon">📖</span>
+          <span>Exemplo de leitura: "110/75" = sistólica 110 + diastólica 75. Sistólica aparece <strong>sempre primeiro</strong>.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e6f4ea">✅</div>
+        <span class="card-title">Cuidados de Enfermagem — PANI</span>
+      </div>
+      <div class="card-body">
+        <ul class="check-list">
+          <li>Colocar <strong>manguito adequado</strong> ao braço</li>
+          <li>Proteger braço com compressa em aferições frequentes</li>
+          <li>Limpar manguito com antisséptico a cada <strong>24h</strong> e após banho</li>
+          <li>Comunicar <strong>hipotensão e hipertensão</strong> ao enfermeiro e médico</li>
+          <li><strong>NÃO aferir</strong> em braço com FAV (fístula arteriovenosa)</li>
+          <li><strong>NÃO aferir</strong> no lado de mastectomia ou esvaziamento de linfonodos</li>
+          <li>Realizar rodízio de manguito a cada <strong>6 horas</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TAB 3 — QUIZ                                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="quiz-tab" class="tab-content">
+  <div class="hero" style="background:linear-gradient(135deg,#9334e6 0%,#5b00b5 100%)">
+    <div class="hero-label">Quiz de Revisão</div>
+    <h1>Teste seus Conhecimentos</h1>
+    <p>15 questões cobrindo os dois slides. Clique numa opção e veja o gabarito instantaneamente.</p>
+  </div>
+
+  <div id="quiz-container"></div>
+  <div id="quiz-score">
+    <h3 id="score-title"></h3>
+    <p id="score-desc"></p>
+    <button class="btn" onclick="restartQuiz()">🔄 Refazer Quiz</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── TABS ──
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id + '-tab').classList.add('active');
+  const tabs = ['uti','hemo','quiz'];
+  document.querySelectorAll('nav button')[tabs.indexOf(id)].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ── QUIZ ──
+const questions = [
+  {
+    q: 'Segundo a RDC 26/2012 da ANVISA, quantos técnicos de enfermagem devem ser alocados por leito de UTI?',
+    opts: ['1 técnico para cada 5 leitos', '1 técnico para cada 10 leitos', '1 técnico para cada 2 leitos', '1 técnico para cada 3 leitos'],
+    ans: 2,
+    exp: 'A RDC 26/2012 estabelece 1 Técnico de Enfermagem para cada 2 leitos e 1 Enfermeiro para cada 10 leitos.'
+  },
+  {
+    q: 'Qual é a faixa de frequência cardíaca considerada normal para adultos?',
+    opts: ['90 – 140 bpm', '120 – 160 bpm', '60 – 100 bpm', '50 – 90 bpm'],
+    ans: 2,
+    exp: 'FC normal em adultos: 60–100 bpm. Lactentes: 120–160 bpm. Crianças: 90–140 bpm.'
+  },
+  {
+    q: 'A partir de qual temperatura se define febre em pacientes internados em UTI, conforme diretrizes de 2023?',
+    opts: ['37,5°C', '37°C', '38°C', '38,5°C'],
+    ans: 2,
+    exp: 'As diretrizes de avaliação de febre em UTI 2023 definem febre quando temperatura ≥ 38°C.'
+  },
+  {
+    q: 'No padrão IEC de eletrodos, qual a cor e posição do eletrodo RA (right arm)?',
+    opts: ['Amarelo — 2º espaço intercostal à esquerda', 'Vermelho — 2º espaço intercostal à direita', 'Preto — região torácica à direita', 'Branco — 4º espaço para-esternal à direita'],
+    ans: 1,
+    exp: 'No padrão IEC: Vermelho (RA) = 2º espaço intercostal à direita. Amarelo (LA) = esquerda. Preto (RL) = torácica direita.'
+  },
+  {
+    q: 'Com qual frequência deve-se mudar o oxímetro de dedo para prevenir lesão por pressão?',
+    opts: ['A cada 6 horas', 'A cada 4 horas', 'A cada 2 horas', 'A cada 24 horas'],
+    ans: 2,
+    exp: 'O oxímetro deve ser mudado de dedo a cada 2 horas para evitar lesão por pressão na extremidade.'
+  },
+  {
+    q: 'Qual é a frequência respiratória normal em adultos?',
+    opts: ['8 – 12 irpm', '20 – 30 irpm', '12 – 20/24 irpm', '15 – 25 irpm'],
+    ans: 2,
+    exp: 'A FR normal em adultos é de 12 a 20 (ou até 24) incursões respiratórias por minuto (irpm).'
+  },
+  {
+    q: 'Em qual situação é CONTRAINDICADO aferir a pressão arterial não invasiva?',
+    opts: ['Braço dominante do paciente', 'Braço com acesso venoso periférico', 'Braço com fístula arteriovenosa (FAV)', 'Braço com edema leve'],
+    ans: 2,
+    exp: 'A PA NÃO deve ser aferida em braço com FAV, nem no lado de mastectomia ou esvaziamento de linfonodos axilar.'
+  },
+  {
+    q: 'A capnografia registra qual parâmetro fisiológico?',
+    opts: ['O₂ inspirado', 'CO₂ expirado final', 'Saturação periférica de O₂', 'Pressão de CO₂ arterial'],
+    ans: 1,
+    exp: 'A capnografia é um recurso não invasivo que registra o CO₂ expirado ao final de cada expiração (ETCO₂).'
+  },
+  {
+    q: 'Quantos leitos pode ter um box individual de UTI como dimensão mínima de comprimento?',
+    opts: ['2 metros', '1,5 metro', '3 metros', '4 metros'],
+    ans: 2,
+    exp: 'O box deve ter no mínimo 3 metros de comprimento e 1 metro de largura, com 2 metros entre os leitos.'
+  },
+  {
+    q: 'Quem tem a responsabilidade de conferir, controlar e repor o carro/maleta de emergência em cada plantão?',
+    opts: ['Técnico de Enfermagem', 'Enfermeiro', 'Médico Plantonista', 'Auxiliar Administrativo'],
+    ans: 1,
+    exp: 'A conferência, controle e reposição do carro de emergência com lacre datado é competência exclusiva do Enfermeiro.'
+  },
+  {
+    q: 'Qual normativa ANVISA regulamenta o dimensionamento mínimo de pessoal de enfermagem em UTI?',
+    opts: ['RDC 50/2002', 'RDC 36/2013', 'RDC 26/2012', 'RDC 189/2003'],
+    ans: 2,
+    exp: 'A RDC 26/2012 estabelece os requisitos mínimos para funcionamento de UTI, incluindo o dimensionamento de enfermagem.'
+  },
+  {
+    q: 'Na tarja do carro de emergência, quais materiais ficam na gaveta com tarja VERDE?',
+    opts: ['Medicamentos tarja vermelha', 'Acesso intravascular e circulação', 'Suporte ventilatório', 'Cateterismo vesical e gástrico'],
+    ans: 2,
+    exp: 'Tarja verde = materiais para suporte ventilatório. Vermelha = medicamentos. Amarela = acesso IV/circulação. Azul = sondas e soluções.'
+  },
+  {
+    q: 'Com qual frequência deve-se realizar o rodízio do manguito de pressão arterial para prevenir lesões?',
+    opts: ['A cada 2 horas', 'A cada 4 horas', 'A cada 6 horas', 'A cada 24 horas'],
+    ans: 2,
+    exp: 'O rodízio do manguito de PANI deve ser realizado a cada 6 horas para prevenir lesões na pele.'
+  },
+  {
+    q: 'Qual a margem de erro do oxímetro de pulso em relação à gasometria arterial?',
+    opts: ['± 5%', '± 1%', '± 2%', '± 10%'],
+    ans: 2,
+    exp: 'A maioria dos oxímetros fornece leitura com margem de ± 2% em relação à saturação pela gasometria arterial.'
+  },
+  {
+    q: 'Qual é a diferença conceitual entre pulso e frequência cardíaca?',
+    opts: [
+      'São termos sinônimos e intercambiáveis na prática clínica',
+      'Pulso é a onda de pressão nas artérias; FC é o nº de batimentos/min do coração',
+      'FC avalia fluxo sanguíneo; pulso avalia contração miocárdica',
+      'O pulso é medido apenas no pescoço; a FC apenas no punho'
+    ],
+    ans: 1,
+    exp: 'Pulso = onda de pressão gerada pelo bombeamento cardíaco propagada pelas artérias. FC = quantidade de batimentos por minuto. Podem divergir em situações patológicas.'
+  }
+];
+
+let answered = [];
+let score = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  score = 0;
+  answered = new Array(questions.length).fill(false);
+
+  questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = 'q' + qi;
+    div.innerHTML = `
+      <div class="quiz-num">Questão ${qi+1} de ${questions.length}</div>
+      <p>${q.q}</p>
+      <div class="quiz-options">
+        ${q.opts.map((o,oi) => `
+          <label class="quiz-opt" id="opt-${qi}-${oi}">
+            <input type="radio" name="q${qi}" value="${oi}" onchange="checkAnswer(${qi},${oi})"> ${o}
+          </label>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${qi}"></div>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById('quiz-score').style.display = 'none';
+}
+
+function checkAnswer(qi, chosen) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+
+  const q = questions[qi];
+  const fb = document.getElementById('fb-'+qi);
+  const inputs = document.querySelectorAll(`input[name="q${qi}"]`);
+  inputs.forEach(i => i.disabled = true);
+
+  if (chosen === q.ans) {
+    score++;
+    document.getElementById(`opt-${qi}-${chosen}`).classList.add('correct');
+    fb.className = 'quiz-feedback show ok';
+    fb.textContent = '✅ Correto! ' + q.exp;
+  } else {
+    document.getElementById(`opt-${qi}-${chosen}`).classList.add('wrong');
+    document.getElementById(`opt-${qi}-${q.ans}`).classList.add('reveal');
+    fb.className = 'quiz-feedback show nok';
+    fb.textContent = '❌ Incorreto. ' + q.exp;
+  }
+
+  if (answered.every(Boolean)) showScore();
+}
+
+function showScore() {
+  const pct = Math.round(score / questions.length * 100);
+  let msg = pct >= 80 ? '🎉 Excelente! Você está bem preparado para a prova!' :
+            pct >= 60 ? '📚 Bom resultado! Revise os pontos errados.' :
+            '💪 Continue estudando! Use o resumo para revisar.';
+
+  document.getElementById('score-title').textContent = `Resultado: ${score}/${questions.length} (${pct}%)`;
+  document.getElementById('score-desc').textContent = msg;
+  document.getElementById('quiz-score').style.display = 'block';
+  document.getElementById('quiz-score').scrollIntoView({behavior: 'smooth'});
+}
+
+function restartQuiz() {
+  buildQuiz();
+  window.scrollTo({top: document.getElementById('quiz-tab').offsetTop - 80, behavior: 'smooth'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
